@@ -158,6 +158,7 @@ namespace godot {
 
         static FmodServer* get_singleton();
         static bool is_initialized() { return isInitialized; }
+        FMOD::System* get_core_system() const;
 
         // LIFECYCLE
         void init(const Ref<FmodSettings>& p_settings = Ref<FmodSettings>());
