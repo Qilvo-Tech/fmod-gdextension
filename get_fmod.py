@@ -31,11 +31,14 @@ PLATFORMS = {
 def download(user: str, password: str, platform: str, version: str, archive: Path) -> None:
     folder, link_suffix, _, _ = PLATFORMS[platform]
 
-    login = requests.post("https://www.fmod.com/api-login", auth=(user, password))
+    session = requests.Session()
+    login = session.post("https://www.fmod.com/api-login", auth=(user, password))
     login.raise_for_status()
     token = login.json()["token"]
+    if not isinstance(token, str) or not token:
+        raise RuntimeError("FMOD login did not return a valid token; refresh the FMODUSER/FMODPASS build secrets.")
 
-    link = requests.get(
+    link = session.get(
         "https://www.fmod.com/api-get-download-link",
         params={"path": f"files/fmodstudio/api/{folder}/", "filename": f"fmodstudioapi{version}{link_suffix}", "user": user},
         headers={"Authorization": f"Bearer {token}"},
