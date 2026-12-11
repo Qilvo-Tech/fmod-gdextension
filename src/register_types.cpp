@@ -22,7 +22,7 @@
 #include "studio/fmod_vca.h"
 
 #ifdef TOOLS_ENABLED
-#include <tools //fmod_editor_export_plugin.h>
+#include <tools/fmod_editor_export_plugin.h>
 #endif
 
 #include <register_types.h>
