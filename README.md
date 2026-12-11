@@ -59,6 +59,9 @@ main thread. FMOD reads from a fixed native buffer on its audio thread. Call
 `stop()` when the source ends. Releasing the last reference also stops the event
 and releases its native data.
 
+Stream positions use the same `Fmod/Spatialization/distance_factor_2d` and
+`distance_factor_3d` settings as emitters and listeners.
+
 > **Note:** This plugin doesn't provide C# bindings to FMOD. There is technically a C# FMOD API but we choose to develop it as a C++ GDExtension. Any language binding with a auto-binding feature for extensions should be able to use this plugin, which is the case for GDScript. C# doesn't offer this feature yet.
 
 ## Continuous Delivery

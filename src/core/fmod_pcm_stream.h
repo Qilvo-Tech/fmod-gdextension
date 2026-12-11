@@ -19,7 +19,6 @@ namespace godot {
         StreamState* state = nullptr;
         FMOD::Studio::EventInstance* event_instance = nullptr;
         String last_error;
-        float distance_scale = 1.0f;
         bool started = false;
 
         bool fail(FMOD_RESULT result, const String& message);
@@ -59,7 +58,6 @@ namespace godot {
 
         void set_3d_attributes(const Transform3D& transform) const;
         void set_node_attributes(Node* node) const;
-        void set_distance_scale(float scale);
     };
 }// namespace godot
 

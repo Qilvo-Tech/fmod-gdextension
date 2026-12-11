@@ -68,7 +68,6 @@ void FmodPcmStream::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_last_error"), &FmodPcmStream::get_last_error);
     ClassDB::bind_method(D_METHOD("set_3d_attributes", "transform"), &FmodPcmStream::set_3d_attributes);
     ClassDB::bind_method(D_METHOD("set_node_attributes", "node"), &FmodPcmStream::set_node_attributes);
-    ClassDB::bind_method(D_METHOD("set_distance_scale", "scale"), &FmodPcmStream::set_distance_scale);
 
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "started", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "is_started");
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "buffering", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "is_buffering");
@@ -281,25 +280,21 @@ String FmodPcmStream::get_last_error() const {
 
 void FmodPcmStream::set_3d_attributes(const Transform3D& transform) const {
     if (event_instance == nullptr) { return; }
-    const FMOD_3D_ATTRIBUTES attributes = get_3d_attributes_from_transform3d(transform, distance_scale);
+    const FMOD_3D_ATTRIBUTES attributes = FmodSpatial::attributes_to_fmod_3d(transform);
     ERROR_CHECK(event_instance->set3DAttributes(&attributes));
 }
 
 void FmodPcmStream::set_node_attributes(Node* node) const {
     if (event_instance == nullptr || node == nullptr || !node->is_inside_tree()) { return; }
     if (auto* canvas_item = Node::cast_to<CanvasItem>(node)) {
-        const FMOD_3D_ATTRIBUTES attributes = get_3d_attributes_from_transform2d(canvas_item->get_global_transform(), distance_scale);
+        const FMOD_3D_ATTRIBUTES attributes = FmodSpatial::attributes_to_fmod_2d(canvas_item->get_global_transform());
         ERROR_CHECK(event_instance->set3DAttributes(&attributes));
         return;
     }
     if (auto* node_3d = Node::cast_to<Node3D>(node)) {
-        const FMOD_3D_ATTRIBUTES attributes = get_3d_attributes_from_transform3d(node_3d->get_global_transform(), distance_scale);
+        const FMOD_3D_ATTRIBUTES attributes = FmodSpatial::attributes_to_fmod_3d(node_3d->get_global_transform());
         ERROR_CHECK(event_instance->set3DAttributes(&attributes));
     }
-}
-
-void FmodPcmStream::set_distance_scale(float scale) {
-    distance_scale = scale;
 }
 
 FMOD_RESULT F_CALL FmodPcmStream::event_callback(FMOD_STUDIO_EVENT_CALLBACK_TYPE type, FMOD_STUDIO_EVENTINSTANCE* event, void* parameters) {

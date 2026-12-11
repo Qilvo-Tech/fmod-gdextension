@@ -65,11 +65,6 @@
 			<param index="0" name="transform" type="Transform3D" />
 			<description>Sets the Studio event position.</description>
 		</method>
-		<method name="set_distance_scale">
-			<return type="void" />
-			<param index="0" name="scale" type="float" />
-			<description>Sets the scale used when converting Godot positions to FMOD positions.</description>
-		</method>
 		<method name="set_node_attributes" qualifiers="const">
 			<return type="void" />
 			<param index="0" name="node" type="Node" />
