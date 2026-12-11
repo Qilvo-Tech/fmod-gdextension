@@ -24,7 +24,8 @@ namespace godot {
         bool fail(FMOD_RESULT result, const String& message);
         void release_owner_state();
 
-        static FMOD_RESULT F_CALL event_callback(FMOD_STUDIO_EVENT_CALLBACK_TYPE type, FMOD_STUDIO_EVENTINSTANCE* event, void* parameters);
+        static FMOD_RESULT F_CALL
+        event_callback(FMOD_STUDIO_EVENT_CALLBACK_TYPE type, FMOD_STUDIO_EVENTINSTANCE* event, void* parameters);
         static FMOD_RESULT F_CALL pcm_read_callback(FMOD_SOUND* sound, void* data, unsigned int data_length);
 
     protected:
@@ -35,12 +36,12 @@ namespace godot {
         ~FmodPcmStream() override;
 
         bool initialize(
-          const Ref<FmodEventDescription>& event_description,
-          int sample_rate = 48000,
-          int channels = 1,
-          int capacity_ms = 500,
-          int start_threshold_ms = 150,
-          int decode_buffer_ms = 20
+            const Ref<FmodEventDescription>& event_description,
+            int sample_rate = 48000,
+            int channels = 1,
+            int capacity_ms = 500,
+            int start_threshold_ms = 150,
+            int decode_buffer_ms = 20
         );
         bool start();
         void stop(bool allow_fade_out = false);
@@ -59,6 +60,6 @@ namespace godot {
         void set_3d_attributes(const Transform3D& transform) const;
         void set_node_attributes(Node* node) const;
     };
-}// namespace godot
+} // namespace godot
 
-#endif// GODOTFMOD_FMOD_PCM_STREAM_H
+#endif // GODOTFMOD_FMOD_PCM_STREAM_H

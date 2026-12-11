@@ -22,7 +22,7 @@
 #include "studio/fmod_vca.h"
 
 #ifdef TOOLS_ENABLED
-#include <tools//fmod_editor_export_plugin.h>
+#include <tools //fmod_editor_export_plugin.h>
 #endif
 
 #include <register_types.h>
@@ -129,8 +129,11 @@ extern "C" {
 
 // Initialization.
 
-GDExtensionBool GDE_EXPORT
-fmod_library_init(GDExtensionInterfaceGetProcAddress p_get_proc_address, GDExtensionClassLibraryPtr p_library, GDExtensionInitialization *r_initialization) {
+GDExtensionBool GDE_EXPORT fmod_library_init(
+    GDExtensionInterfaceGetProcAddress p_get_proc_address,
+    GDExtensionClassLibraryPtr p_library,
+    GDExtensionInitialization* r_initialization
+) {
     GDExtensionBinding::InitObject init_obj(p_get_proc_address, p_library, r_initialization);
 
     init_obj.register_initializer(initialize_fmod_module);

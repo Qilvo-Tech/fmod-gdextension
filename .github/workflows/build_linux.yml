@@ -11,7 +11,7 @@ on:
 
 jobs:
   build-linux:
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ fromJSON('{"x86_64":"ubuntu-22.04","arm64":"ubuntu-22.04-arm"}')[matrix.arch] }}
     name: ${{ matrix.target }} ${{ matrix.arch }}
     permissions:
       contents: read
@@ -23,11 +23,6 @@ jobs:
       matrix:
         target: [editor, template_debug, template_release]
         arch: ${{ fromJSON(inputs.architectures) }}
-        include:
-          - arch: x86_64
-            runner: ubuntu-22.04
-          - arch: arm64
-            runner: ubuntu-22.04-arm
     defaults:
       run:
         shell: bash

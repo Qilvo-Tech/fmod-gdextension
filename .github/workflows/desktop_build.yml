@@ -8,6 +8,10 @@ permissions:
   contents: read
   actions: write
 
+concurrency:
+  group: mehilo-desktop-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   sdk:
     runs-on: macos-15

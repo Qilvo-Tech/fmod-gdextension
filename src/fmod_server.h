@@ -157,7 +157,9 @@ namespace godot {
         ~FmodServer() override;
 
         static FmodServer* get_singleton();
+
         static bool is_initialized() { return isInitialized; }
+
         FMOD::System* get_core_system() const;
 
         // LIFECYCLE
@@ -245,9 +247,11 @@ namespace godot {
         bool is_plugin_loaded(uint32_t p_plugin_handle);
 
         // EVENTS
+
     private:
         template<EventIdentifierType parameter_type>
         Ref<FmodEvent> _create_event_instance(const EventIdentifier& identifier);
+
     public:
         Ref<FmodEvent> create_event_instance_with_guid(const String& guid);
         Ref<FmodEvent> create_event_instance_with_guid_internal(const FMOD_GUID& guid);
@@ -255,23 +259,30 @@ namespace godot {
         Ref<FmodEvent> create_event_instance_from_description(const Ref<FmodEventDescription>& event_description);
 
         // SOUNDS
+
     private:
         Ref<FmodFile> _load_file(const String& path, FMOD_MODE mode);
+
     public:
         Ref<FmodFile> load_file_as_sound(const String& path);
         Ref<FmodFile> load_file_as_music(const String& path);
         FMOD_STUDIO_SOUND_INFO get_sound_info(const String& sound_key) const;
         FMOD::Sound* create_sound(FMOD_STUDIO_SOUND_INFO& sound_info, FMOD_MODE mode) const;
 
-        //CALLBACKS
+        // CALLBACKS
         void add_callback(const Callback& callback);
 
         /* Helper methods */
+
     private:
         template<EventIdentifierType parameter_type>
         Ref<FmodEventDescription> fetch_event_description(const EventIdentifier& identifier);
         template<EventIdentifierType parameter_type>
-        void _play_one_shot(const EventIdentifier& identifier, Node* game_obj, const Dictionary& parameters = Dictionary());
+        void _play_one_shot(
+            const EventIdentifier& identifier,
+            Node* game_obj,
+            const Dictionary& parameters = Dictionary()
+        );
         static void _apply_parameter_dict_to_event(const Ref<FmodEvent>& p_event, const Dictionary& parameters);
 
     public:
@@ -286,12 +297,26 @@ namespace godot {
         void play_one_shot_using_guid(const String& guid);
         void play_one_shot_using_guid_with_params(const String& guid, const Dictionary& parameters);
         void play_one_shot_using_guid_attached(const String& guid, Node* game_obj);
-        void play_one_shot_using_guid_attached_with_params(const String& guid, Node* game_obj, const Dictionary& parameters);
+        void play_one_shot_using_guid_attached_with_params(
+            const String& guid,
+            Node* game_obj,
+            const Dictionary& parameters
+        );
 
         void play_one_shot_using_event_description(const Ref<FmodEventDescription>& event_description);
-        void play_one_shot_using_event_description_with_params(const Ref<FmodEventDescription>& event_description, const Dictionary& parameters);
-        void play_one_shot_using_event_description_attached(const Ref<FmodEventDescription>& event_description, Node* game_obj);
-        void play_one_shot_using_event_description_attached_with_params(const Ref<FmodEventDescription>& event_description, Node* game_obj, const Dictionary& parameters);
+        void play_one_shot_using_event_description_with_params(
+            const Ref<FmodEventDescription>& event_description,
+            const Dictionary& parameters
+        );
+        void play_one_shot_using_event_description_attached(
+            const Ref<FmodEventDescription>& event_description,
+            Node* game_obj
+        );
+        void play_one_shot_using_event_description_attached_with_params(
+            const Ref<FmodEventDescription>& event_description,
+            Node* game_obj,
+            const Dictionary& parameters
+        );
 
         void pause_all_events();
         void unpause_all_events();
@@ -306,7 +331,7 @@ namespace godot {
     };
 
     template<FmodServer::EventIdentifierType parameter_type>
-    Ref<FmodEventDescription> FmodServer::fetch_event_description(const FmodServer::EventIdentifier& identifier){
+    Ref<FmodEventDescription> FmodServer::fetch_event_description(const FmodServer::EventIdentifier& identifier) {
         Ref<FmodEventDescription> desc;
         switch (parameter_type) {
             case PATH:
@@ -342,10 +367,14 @@ namespace godot {
     }
 
     template<FmodServer::EventIdentifierType parameter_type>
-    void FmodServer::_play_one_shot(const FmodServer::EventIdentifier& identifier, Node* game_obj, const Dictionary& parameters) {
-        Ref<FmodEventDescription> desc =  fetch_event_description<parameter_type>(identifier);
+    void FmodServer::_play_one_shot(
+        const FmodServer::EventIdentifier& identifier,
+        Node* game_obj,
+        const Dictionary& parameters
+    ) {
+        Ref<FmodEventDescription> desc = fetch_event_description<parameter_type>(identifier);
         if (!_is_usable(desc)) { return; }
-        if (!desc->is_one_shot()){
+        if (!desc->is_one_shot()) {
             GODOT_LOG_WARNING(desc->get_path() + " is not a OneShot event.")
             return;
         }
@@ -359,7 +388,7 @@ namespace godot {
             _apply_parameter_dict_to_event(ref, parameters);
         }
 
-        if(game_obj){
+        if (game_obj) {
             auto* oneShot = new OneShot {NodeWrapper {game_obj}, ref};
             ref->set_node_attributes(game_obj);
             oneShots.push_back(oneShot);
@@ -370,7 +399,10 @@ namespace godot {
     }
 
     template<class TParameter>
-    void FmodServer::apply_parameter_list_to_event(const Ref<FmodEvent>& p_event, const LocalVector<TParameter>& parameters) {
+    void FmodServer::apply_parameter_list_to_event(
+        const Ref<FmodEvent>& p_event,
+        const LocalVector<TParameter>& parameters
+    ) {
         for (const TParameter& parameter : parameters) {
             if (parameter.should_load_by_id) {
                 if (parameter.variant_type == Variant::Type::STRING) {
@@ -388,6 +420,6 @@ namespace godot {
             p_event->set_parameter_by_name(*parameter.identifier.name, parameter.value);
         }
     }
-}// namespace godot
+} // namespace godot
 
-#endif// GODOTFMOD_FMOD_SERVER_H
+#endif // GODOTFMOD_FMOD_SERVER_H

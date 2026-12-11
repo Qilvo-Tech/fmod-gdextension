@@ -72,16 +72,46 @@ void FmodServer::_bind_methods() {
     ClassDB::bind_method(D_METHOD("get_performance_data"), &FmodServer::get_performance_data);
 
     // GLOBAL PARAMETERS
-    ClassDB::bind_method(D_METHOD("set_global_parameter_by_name", "parameter_name", "value"), &FmodServer::set_global_parameter_by_name);
-    ClassDB::bind_method(D_METHOD("set_global_parameter_by_name_with_label", "parameter_name", "label"), &FmodServer::set_global_parameter_by_name_with_label);
-    ClassDB::bind_method(D_METHOD("get_global_parameter_by_name", "parameter_name"), &FmodServer::get_global_parameter_by_name);
-    ClassDB::bind_method(D_METHOD("set_global_parameter_by_id", "parameter_id", "value"), &FmodServer::set_global_parameter_by_id);
-    ClassDB::bind_method(D_METHOD("set_global_parameter_by_id_with_label", "parameter_id", "label"), &FmodServer::set_global_parameter_by_id_with_label);
-    ClassDB::bind_method(D_METHOD("get_global_parameter_by_id", "parameter_id"), &FmodServer::get_global_parameter_by_id);
-    ClassDB::bind_method(D_METHOD("get_global_parameter_user_value_by_name", "parameter_name"), &FmodServer::get_global_parameter_user_value_by_name);
-    ClassDB::bind_method(D_METHOD("get_global_parameter_user_value_by_id", "parameter_id"), &FmodServer::get_global_parameter_user_value_by_id);
-    ClassDB::bind_method(D_METHOD("get_global_parameter_desc_by_name", "parameter_name"), &FmodServer::get_global_parameter_desc_by_name);
-    ClassDB::bind_method(D_METHOD("get_global_parameter_desc_by_id", "parameter_id"), &FmodServer::get_global_parameter_desc_by_id);
+    ClassDB::bind_method(
+        D_METHOD("set_global_parameter_by_name", "parameter_name", "value"),
+        &FmodServer::set_global_parameter_by_name
+    );
+    ClassDB::bind_method(
+        D_METHOD("set_global_parameter_by_name_with_label", "parameter_name", "label"),
+        &FmodServer::set_global_parameter_by_name_with_label
+    );
+    ClassDB::bind_method(
+        D_METHOD("get_global_parameter_by_name", "parameter_name"),
+        &FmodServer::get_global_parameter_by_name
+    );
+    ClassDB::bind_method(
+        D_METHOD("set_global_parameter_by_id", "parameter_id", "value"),
+        &FmodServer::set_global_parameter_by_id
+    );
+    ClassDB::bind_method(
+        D_METHOD("set_global_parameter_by_id_with_label", "parameter_id", "label"),
+        &FmodServer::set_global_parameter_by_id_with_label
+    );
+    ClassDB::bind_method(
+        D_METHOD("get_global_parameter_by_id", "parameter_id"),
+        &FmodServer::get_global_parameter_by_id
+    );
+    ClassDB::bind_method(
+        D_METHOD("get_global_parameter_user_value_by_name", "parameter_name"),
+        &FmodServer::get_global_parameter_user_value_by_name
+    );
+    ClassDB::bind_method(
+        D_METHOD("get_global_parameter_user_value_by_id", "parameter_id"),
+        &FmodServer::get_global_parameter_user_value_by_id
+    );
+    ClassDB::bind_method(
+        D_METHOD("get_global_parameter_desc_by_name", "parameter_name"),
+        &FmodServer::get_global_parameter_desc_by_name
+    );
+    ClassDB::bind_method(
+        D_METHOD("get_global_parameter_desc_by_id", "parameter_id"),
+        &FmodServer::get_global_parameter_desc_by_id
+    );
     ClassDB::bind_method(D_METHOD("get_global_parameter_desc_count"), &FmodServer::get_global_parameter_desc_count);
     ClassDB::bind_method(D_METHOD("get_global_parameter_desc_list"), &FmodServer::get_global_parameter_desc_list);
 
@@ -106,7 +136,10 @@ void FmodServer::_bind_methods() {
     );
     ClassDB::bind_method(D_METHOD("set_listener_lock", "index", "is_locked"), &FmodServer::set_listener_lock);
     ClassDB::bind_method(D_METHOD("get_listener_lock", "index"), &FmodServer::get_listener_lock);
-    ClassDB::bind_method(D_METHOD("get_object_attached_to_listener", "index"), &FmodServer::get_object_attached_to_listener);
+    ClassDB::bind_method(
+        D_METHOD("get_object_attached_to_listener", "index"),
+        &FmodServer::get_object_attached_to_listener
+    );
 
     // BANKS
     ClassDB::bind_method(D_METHOD("load_bank", "bank_path", "flags"), &FmodServer::load_bank);
@@ -121,32 +154,61 @@ void FmodServer::_bind_methods() {
     ClassDB::bind_method(D_METHOD("load_file_as_sound", "path"), &FmodServer::load_file_as_sound);
     ClassDB::bind_method(D_METHOD("load_file_as_music", "path"), &FmodServer::load_file_as_music);
 
-    ClassDB::bind_method(D_METHOD("create_event_instance_with_guid", "guid"), &FmodServer::create_event_instance_with_guid);
+    ClassDB::bind_method(
+        D_METHOD("create_event_instance_with_guid", "guid"),
+        &FmodServer::create_event_instance_with_guid
+    );
     ClassDB::bind_method(D_METHOD("create_event_instance", "event_path"), &FmodServer::create_event_instance);
-    ClassDB::bind_method(D_METHOD("create_event_instance_from_description", "event_description"), &FmodServer::create_event_instance_from_description);
+    ClassDB::bind_method(
+        D_METHOD("create_event_instance_from_description", "event_description"),
+        &FmodServer::create_event_instance_from_description
+    );
     ClassDB::bind_method(D_METHOD("play_one_shot_using_guid", "guid"), &FmodServer::play_one_shot_using_guid);
     ClassDB::bind_method(D_METHOD("play_one_shot", "event_name"), &FmodServer::play_one_shot);
-    ClassDB::bind_method(D_METHOD("play_one_shot_using_event_description", "event_description"), &FmodServer::play_one_shot_using_event_description);
-    ClassDB::bind_method(D_METHOD("play_one_shot_using_guid_with_params", "guid", "parameters"), &FmodServer::play_one_shot_using_guid_with_params);
-    ClassDB::bind_method(D_METHOD("play_one_shot_with_params", "event_name", "parameters"), &FmodServer::play_one_shot_with_params);
     ClassDB::bind_method(
-      D_METHOD("play_one_shot_using_event_description_with_params", "event_description", "parameters"),
-      &FmodServer::play_one_shot_using_event_description_with_params
-    );
-    ClassDB::bind_method(D_METHOD("play_one_shot_using_guid_attached", "guid", "game_obj"), &FmodServer::play_one_shot_using_guid_attached);
-    ClassDB::bind_method(D_METHOD("play_one_shot_attached", "event_name", "game_obj"), &FmodServer::play_one_shot_attached);
-    ClassDB::bind_method(
-      D_METHOD("play_one_shot_using_event_description_attached", "event_description", "game_obj"),
-      &FmodServer::play_one_shot_using_event_description_attached
+        D_METHOD("play_one_shot_using_event_description", "event_description"),
+        &FmodServer::play_one_shot_using_event_description
     );
     ClassDB::bind_method(
-      D_METHOD("play_one_shot_using_guid_attached_with_params", "guid", "game_obj", "parameters"),
-      &FmodServer::play_one_shot_using_guid_attached_with_params
+        D_METHOD("play_one_shot_using_guid_with_params", "guid", "parameters"),
+        &FmodServer::play_one_shot_using_guid_with_params
     );
-    ClassDB::bind_method(D_METHOD("play_one_shot_attached_with_params", "event_name", "game_obj", "parameters"), &FmodServer::play_one_shot_attached_with_params);
     ClassDB::bind_method(
-      D_METHOD("play_one_shot_using_event_description_attached_with_params", "event_description", "game_obj", "parameters"),
-      &FmodServer::play_one_shot_using_event_description_attached_with_params
+        D_METHOD("play_one_shot_with_params", "event_name", "parameters"),
+        &FmodServer::play_one_shot_with_params
+    );
+    ClassDB::bind_method(
+        D_METHOD("play_one_shot_using_event_description_with_params", "event_description", "parameters"),
+        &FmodServer::play_one_shot_using_event_description_with_params
+    );
+    ClassDB::bind_method(
+        D_METHOD("play_one_shot_using_guid_attached", "guid", "game_obj"),
+        &FmodServer::play_one_shot_using_guid_attached
+    );
+    ClassDB::bind_method(
+        D_METHOD("play_one_shot_attached", "event_name", "game_obj"),
+        &FmodServer::play_one_shot_attached
+    );
+    ClassDB::bind_method(
+        D_METHOD("play_one_shot_using_event_description_attached", "event_description", "game_obj"),
+        &FmodServer::play_one_shot_using_event_description_attached
+    );
+    ClassDB::bind_method(
+        D_METHOD("play_one_shot_using_guid_attached_with_params", "guid", "game_obj", "parameters"),
+        &FmodServer::play_one_shot_using_guid_attached_with_params
+    );
+    ClassDB::bind_method(
+        D_METHOD("play_one_shot_attached_with_params", "event_name", "game_obj", "parameters"),
+        &FmodServer::play_one_shot_attached_with_params
+    );
+    ClassDB::bind_method(
+        D_METHOD(
+            "play_one_shot_using_event_description_attached_with_params",
+            "event_description",
+            "game_obj",
+            "parameters"
+        ),
+        &FmodServer::play_one_shot_using_event_description_attached_with_params
     );
     ClassDB::bind_method(D_METHOD("pause_all_events"), &FmodServer::pause_all_events);
     ClassDB::bind_method(D_METHOD("unpause_all_events"), &FmodServer::unpause_all_events);
@@ -214,7 +276,7 @@ void FmodServer::init(const Ref<FmodSettings>& p_settings) {
     advancedSettings.cbSize = sizeof(FMOD_ADVANCEDSETTINGS);
     ERROR_CHECK(coreSystem->getAdvancedSettings(&advancedSettings));
 
-    advancedSettings.randomSeed = static_cast<unsigned int>(std::time(nullptr));// Use time as a seed
+    advancedSettings.randomSeed = static_cast<unsigned int>(std::time(nullptr)); // Use time as a seed
     int per_codec_channel_count = settings->get_per_codec_channel_count();
     advancedSettings.maxMPEGCodecs = per_codec_channel_count;
     advancedSettings.maxADPCMCodecs = per_codec_channel_count;
@@ -255,17 +317,25 @@ void FmodServer::init(const Ref<FmodSettings>& p_settings) {
     EM_ASM({
         Module['_FMOD_JS_MixerFastpathFunction'] = wasmImports['FMOD_JS_MixerFastpathFunction'];
         Module['_FMOD_JS_MixerSlowpathFunction'] = wasmImports['FMOD_JS_MixerSlowpathFunction'];
-        window.addEventListener('keydown', () => Module['OutputAudioWorklet_resumeAudio'] && Module['OutputAudioWorklet_resumeAudio']());
+        window.addEventListener(
+            'keydown',
+            () = > Module['OutputAudioWorklet_resumeAudio'] && Module['OutputAudioWorklet_resumeAudio']()
+        );
     });
 #endif
 #if defined(WEB_ENABLED) && defined(THREADS_ENABLED)
     // The default AUDIOWORKLETP output needs Emscripten's Wasm Audio Worklets, which Godot's web runtime does not have.
-    ERROR_CHECK_WITH_REASON(coreSystem->setOutput(FMOD_OUTPUTTYPE_AUDIOWORKLET), "Cannot select the audio worklet output");
+    ERROR_CHECK_WITH_REASON(
+        coreSystem->setOutput(FMOD_OUTPUTTYPE_AUDIOWORKLET),
+        "Cannot select the audio worklet output"
+    );
 #endif
 
 #ifdef WEB_ENABLED
     if (settings->get_output_routing() == FmodSettings::GODOT_BUS) {
-        GODOT_LOG_WARNING("FMOD Sound System: The Godot bus output is not available on the web, FMOD plays to the audio device")
+        GODOT_LOG_WARNING(
+            "FMOD Sound System: The Godot bus output is not available on the web, FMOD plays to the audio device"
+        )
     }
 #else
     if (settings->get_output_routing() == FmodSettings::GODOT_BUS) {
@@ -278,8 +348,8 @@ void FmodServer::init(const Ref<FmodSettings>& p_settings) {
             int raw_speakers_count;
             if (ERROR_CHECK(coreSystem->getSoftwareFormat(&sample_rate, &speaker_mode, &raw_speakers_count))) {
                 ERROR_CHECK_WITH_REASON(
-                  coreSystem->setSoftwareFormat(godot_mix_rate, speaker_mode, raw_speakers_count),
-                  "Cannot set the sample rate to Godot's mix rate"
+                    coreSystem->setSoftwareFormat(godot_mix_rate, speaker_mode, raw_speakers_count),
+                    "Cannot set the sample rate to Godot's mix rate"
                 );
             }
         }
@@ -312,7 +382,15 @@ void FmodServer::init(const Ref<FmodSettings>& p_settings) {
     }
 
 #ifdef WEB_ENABLED
-    if (ERROR_CHECK(coreSystem->setFileSystem(&Callbacks::godotFileOpen, &Callbacks::godotFileClose, &Callbacks::godotFileRead, &Callbacks::godotFileSeek, nullptr, nullptr, -1))) {
+    if (ERROR_CHECK(coreSystem->setFileSystem(
+            &Callbacks::godotFileOpen,
+            &Callbacks::godotFileClose,
+            &Callbacks::godotFileRead,
+            &Callbacks::godotFileSeek,
+            nullptr,
+            nullptr,
+            -1
+        ))) {
 #else
     if (ERROR_CHECK(coreSystem->setFileSystem(
             &Callbacks::godotFileOpen,
@@ -349,7 +427,7 @@ void FmodServer::update() {
     {
         MutexLock lock(callback_mutex);
         for (const Callback& callback : callbacks_to_process) {
-            if (!callback.callable.is_valid()) { continue; }// Don't run the callback if the object has been killed
+            if (!callback.callable.is_valid()) { continue; } // Don't run the callback if the object has been killed
             godot::Array args = godot::Array();
             args.append(callback.fmod_callback_properties);
             args.append(callback.type);
@@ -403,13 +481,19 @@ void FmodServer::_set_listener_attributes() {
 
         if (auto* ci {Node::cast_to<CanvasItem>(node)}) {
             FMOD_3D_ATTRIBUTES attr = FmodSpatial::attributes_to_fmod_2d(ci->get_global_transform());
-            ERROR_CHECK_WITH_REASON(system->setListenerAttributes(i, &attr), vformat("Cannot set listener %d attributes", i));
+            ERROR_CHECK_WITH_REASON(
+                system->setListenerAttributes(i, &attr),
+                vformat("Cannot set listener %d attributes", i)
+            );
             continue;
         }
 
         if (auto* s {Node::cast_to<Node3D>(node)}) {
             FMOD_3D_ATTRIBUTES attr = FmodSpatial::attributes_to_fmod_3d(s->get_global_transform());
-            ERROR_CHECK_WITH_REASON(system->setListenerAttributes(i, &attr), vformat("Cannot set listener %d attributes", i));
+            ERROR_CHECK_WITH_REASON(
+                system->setListenerAttributes(i, &attr),
+                vformat("Cannot set listener %d attributes", i)
+            );
             continue;
         }
     }
@@ -453,7 +537,10 @@ void FmodServer::add_runtime_to_scene_tree() {
 
 void FmodServer::set_system_listener_number(int p_listenerNumber) {
     if (p_listenerNumber > 0 && p_listenerNumber <= FMOD_MAX_LISTENERS) {
-        if (ERROR_CHECK_WITH_REASON(system->setNumListeners(p_listenerNumber), vformat("Cannot set listener count to %d", p_listenerNumber))) {
+        if (ERROR_CHECK_WITH_REASON(
+                system->setNumListeners(p_listenerNumber),
+                vformat("Cannot set listener count to %d", p_listenerNumber)
+            )) {
             systemListenerNumber = p_listenerNumber;
         }
     } else {
@@ -466,8 +553,8 @@ void FmodServer::add_listener(int index, Node* game_obj) {
         Listener* listener = &listeners[index];
         listener->wrapper.set_node(game_obj);
         ERROR_CHECK_WITH_REASON(
-          system->setListenerWeight(index, listener->weight),
-          vformat("Cannot set listener %d weight to %f", index, listener->weight)
+            system->setListenerWeight(index, listener->weight),
+            vformat("Cannot set listener %d weight to %f", index, listener->weight)
         );
     } else {
         GODOT_LOG_ERROR("index of listeners must be set between 0 and the number of listeners set")
@@ -481,7 +568,10 @@ void FmodServer::remove_listener(int index, Node* game_obj) {
         if (listener->wrapper.get_node() != game_obj) { return; }
 
         listener->wrapper.set_node(nullptr);
-        ERROR_CHECK_WITH_REASON(system->setListenerWeight(index, 0), vformat("Cannot set listener %d weight to 0", index));
+        ERROR_CHECK_WITH_REASON(
+            system->setListenerWeight(index, 0),
+            vformat("Cannot set listener %d weight to 0", index)
+        );
     } else {
         GODOT_LOG_ERROR("index of listeners must be set between 0 and the number of listeners set")
     }
@@ -494,7 +584,10 @@ int FmodServer::get_system_listener_number() const {
 float FmodServer::get_system_listener_weight(const int index) {
     if (index >= 0 && index < systemListenerNumber) {
         float weight = 0;
-        ERROR_CHECK_WITH_REASON(system->getListenerWeight(index, &weight), vformat("Cannot get listener %d weight", index));
+        ERROR_CHECK_WITH_REASON(
+            system->getListenerWeight(index, &weight),
+            vformat("Cannot get listener %d weight", index)
+        );
         listeners[index].weight = weight;
         return weight;
     } else {
@@ -506,7 +599,10 @@ float FmodServer::get_system_listener_weight(const int index) {
 void FmodServer::set_system_listener_weight(const int index, float weight) {
     if (index >= 0 && index < systemListenerNumber) {
         listeners[index].weight = weight;
-        ERROR_CHECK_WITH_REASON(system->setListenerWeight(index, weight), vformat("Cannot set listener %d weight to %f", index, weight));
+        ERROR_CHECK_WITH_REASON(
+            system->setListenerWeight(index, weight),
+            vformat("Cannot set listener %d weight to %f", index, weight)
+        );
     } else {
         GODOT_LOG_ERROR("index of listeners must be set between 0 and the number of listeners set")
     }
@@ -546,7 +642,10 @@ Vector3 FmodServer::get_listener_velocity_3d(int index) {
     Vector3 velocity;
     if (index >= 0 && index < systemListenerNumber) {
         FMOD_3D_ATTRIBUTES attr;
-        ERROR_CHECK_WITH_REASON(system->getListenerAttributes(index, &attr), vformat("Cannot get listener %d velocity", index));
+        ERROR_CHECK_WITH_REASON(
+            system->getListenerAttributes(index, &attr),
+            vformat("Cannot get listener %d velocity", index)
+        );
         velocity = FmodSpatial::vector_to_godot_3d(attr.velocity);
     } else {
         GODOT_LOG_ERROR("index of listeners must be set between 0 and the number of listeners set")
@@ -558,7 +657,10 @@ Vector2 FmodServer::get_listener_velocity_2d(int index) {
     Vector2 velocity;
     if (index >= 0 && index < systemListenerNumber) {
         FMOD_3D_ATTRIBUTES attr;
-        ERROR_CHECK_WITH_REASON(system->getListenerAttributes(index, &attr), vformat("Cannot get listener %d velocity", index));
+        ERROR_CHECK_WITH_REASON(
+            system->getListenerAttributes(index, &attr),
+            vformat("Cannot get listener %d velocity", index)
+        );
         velocity = FmodSpatial::vector_to_godot_2d(attr.velocity);
     } else {
         GODOT_LOG_ERROR("index of listeners must be set between 0 and the number of listeners set")
@@ -617,7 +719,7 @@ Object* FmodServer::get_object_attached_to_listener(const int index) {
 }
 
 Ref<FmodBank> FmodServer::load_bank(const String& pathToBank, BitField<FmodBank::StudioLoadBankFlags> flags) {
-    if (cache->has_bank(pathToBank)) { return cache->get_bank(pathToBank); }// bank is already loaded
+    if (cache->has_bank(pathToBank)) { return cache->get_bank(pathToBank); } // bank is already loaded
 
 #ifdef DEBUG_ENABLED
     if (!FileAccess::file_exists(pathToBank)) {
@@ -669,10 +771,10 @@ void FmodServer::load_all_plugins(const Ref<FmodPluginsSettings>& p_settings) {
     }
 #else
     FMOD_IOS_INTERFACE interface {
-      .system = coreSystem,
-      .register_dsp_method = &register_ios_dsp,
-      .register_codec_method = &register_ios_codec,
-      .register_output_method = &register_ios_output
+        .system = coreSystem,
+        .register_dsp_method = &register_ios_dsp,
+        .register_codec_method = &register_ios_codec,
+        .register_output_method = &register_ios_output
     };
 
     uint32_t plugin_count;
@@ -826,7 +928,9 @@ Ref<FmodEvent> FmodServer::create_event_instance_from_description(const Ref<Fmod
 Ref<FmodEventDescription> FmodServer::_get_event_description(const String& event_name) {
     bool found = cache->has_event_path(event_name);
     if (!found) {
-        GODOT_LOG_WARNING("Event " + event_name + " can't be found. Check if the path is correct or the bank properly loaded.")
+        GODOT_LOG_WARNING(
+            "Event " + event_name + " can't be found. Check if the path is correct or the bank properly loaded."
+        )
         return {};
     }
 
@@ -837,7 +941,9 @@ Ref<FmodEventDescription> FmodServer::_get_event_description(const FMOD_GUID& gu
     bool found = cache->has_event_guid(guid);
     if (!found) {
         String fmod_guid_string {fmod_guid_to_string(guid)};
-        GODOT_LOG_WARNING("Event " + fmod_guid_string + " can't be found. Check if the path is correct or the bank properly loaded.")
+        GODOT_LOG_WARNING(
+            "Event " + fmod_guid_string + " can't be found. Check if the path is correct or the bank properly loaded."
+        )
         return {};
     }
 
@@ -877,7 +983,10 @@ void FmodServer::play_one_shot_with_params(const String& event_name, const Dicti
     return _play_one_shot<EventIdentifierType::PATH>({event_name.utf8().get_data()}, nullptr, parameters);
 }
 
-void FmodServer::play_one_shot_using_event_description_with_params(const Ref<FmodEventDescription>& event_description, const Dictionary& parameters) {
+void FmodServer::play_one_shot_using_event_description_with_params(
+    const Ref<FmodEventDescription>& event_description,
+    const Dictionary& parameters
+) {
     EventIdentifier parameter {};
     parameter.event_description = event_description.ptr();
 
@@ -894,26 +1003,37 @@ void FmodServer::play_one_shot_attached(const String& event_name, Node* game_obj
     return _play_one_shot<EventIdentifierType::PATH>({event_name.utf8().get_data()}, game_obj);
 }
 
-void FmodServer::play_one_shot_using_event_description_attached(const Ref<FmodEventDescription>& event_description, Node* game_obj) {
+void FmodServer::play_one_shot_using_event_description_attached(
+    const Ref<FmodEventDescription>& event_description,
+    Node* game_obj
+) {
     EventIdentifier parameter {};
     parameter.event_description = event_description.ptr();
     return _play_one_shot<EventIdentifierType::EVENT_DESCRIPTION>(parameter, game_obj);
 }
 
-void FmodServer::play_one_shot_using_guid_attached_with_params(const String& guid, Node* game_obj, const Dictionary& parameters) {
+void FmodServer::play_one_shot_using_guid_attached_with_params(
+    const String& guid,
+    Node* game_obj,
+    const Dictionary& parameters
+) {
     EventIdentifier parameter {};
     parameter.guid = string_to_fmod_guid(guid.utf8().get_data());
     return _play_one_shot<EventIdentifierType::GUID>(parameter, game_obj, parameters);
 }
 
-void FmodServer::play_one_shot_attached_with_params(const String& event_name, Node* game_obj, const Dictionary& parameters) {
+void FmodServer::play_one_shot_attached_with_params(
+    const String& event_name,
+    Node* game_obj,
+    const Dictionary& parameters
+) {
     return _play_one_shot<EventIdentifierType::PATH>({event_name.utf8().get_data()}, game_obj, parameters);
 }
 
 void FmodServer::play_one_shot_using_event_description_attached_with_params(
-  const Ref<FmodEventDescription>& event_description,
-  Node* game_obj,
-  const Dictionary& parameters
+    const Ref<FmodEventDescription>& event_description,
+    Node* game_obj,
+    const Dictionary& parameters
 ) {
     EventIdentifier parameter {};
     parameter.event_description = event_description.ptr();
@@ -971,7 +1091,10 @@ void FmodServer::mixer_resume() {
 
 Ref<FmodFile> FmodServer::_load_file(const String& path, FMOD_MODE mode) {
     FMOD::Sound* sound = nullptr;
-    ERROR_CHECK_WITH_REASON(coreSystem->createSound(path.utf8().get_data(), mode, nullptr, &sound), vformat("Cannot create sound %s", path));
+    ERROR_CHECK_WITH_REASON(
+        coreSystem->createSound(path.utf8().get_data(), mode, nullptr, &sound),
+        vformat("Cannot create sound %s", path)
+    );
     return FmodFile::create_ref(sound);
 }
 
@@ -985,15 +1108,18 @@ Ref<FmodFile> FmodServer::load_file_as_music(const String& path) {
 
 FMOD_STUDIO_SOUND_INFO FmodServer::get_sound_info(const String& sound_key) const {
     FMOD_STUDIO_SOUND_INFO sound_info;
-    ERROR_CHECK_WITH_REASON(system->getSoundInfo(sound_key.utf8().get_data(), &sound_info), vformat("Cannot get sound info for %s", sound_key));
+    ERROR_CHECK_WITH_REASON(
+        system->getSoundInfo(sound_key.utf8().get_data(), &sound_info),
+        vformat("Cannot get sound info for %s", sound_key)
+    );
     return sound_info;
 }
 
 FMOD::Sound* FmodServer::create_sound(FMOD_STUDIO_SOUND_INFO& sound_info, FMOD_MODE mode) const {
     FMOD::Sound* sound {nullptr};
     ERROR_CHECK_WITH_REASON(
-      coreSystem->createSound(sound_info.name_or_data, mode | sound_info.mode, &sound_info.exinfo, &sound),
-      vformat("Cannot create sound %s with mode %s", sound_info.name_or_data, mode)
+        coreSystem->createSound(sound_info.name_or_data, mode | sound_info.mode, &sound_info.exinfo, &sound),
+        vformat("Cannot create sound %s with mode %s", sound_info.name_or_data, mode)
     );
     return sound;
 }
@@ -1032,7 +1158,10 @@ Array FmodServer::get_available_drivers() {
         int sampleRate;
         FMOD_SPEAKERMODE speakerMode;
         int speakerModeChannels;
-        ERROR_CHECK(coreSystem->getDriverInfo(i, name, MAX_DRIVER_NAME_SIZE, nullptr, &sampleRate, &speakerMode, &speakerModeChannels));
+        ERROR_CHECK(
+            coreSystem
+                ->getDriverInfo(i, name, MAX_DRIVER_NAME_SIZE, nullptr, &sampleRate, &speakerMode, &speakerModeChannels)
+        );
         String nameStr(name);
 
         Dictionary driverInfo;
@@ -1089,46 +1218,46 @@ Ref<FmodPerformanceData> FmodServer::get_performance_data() {
 
 void FmodServer::set_global_parameter_by_name(const String& parameter_name, float value) {
     ERROR_CHECK_WITH_REASON(
-      system->setParameterByName(parameter_name.utf8().get_data(), value),
-      vformat("Cannot set global parameter %s to value %f", parameter_name, value)
+        system->setParameterByName(parameter_name.utf8().get_data(), value),
+        vformat("Cannot set global parameter %s to value %f", parameter_name, value)
     );
 }
 
 void FmodServer::set_global_parameter_by_name_with_label(const String& parameter_name, const String& label) {
     ERROR_CHECK_WITH_REASON(
-      system->setParameterByNameWithLabel(parameter_name.utf8().get_data(), label.utf8().get_data()),
-      vformat("Cannot set global parameter %s to value %s", parameter_name, label)
+        system->setParameterByNameWithLabel(parameter_name.utf8().get_data(), label.utf8().get_data()),
+        vformat("Cannot set global parameter %s to value %s", parameter_name, label)
     );
 }
 
 float FmodServer::get_global_parameter_by_name(const String& parameter_name) {
     float value = 0.f;
     ERROR_CHECK_WITH_REASON(
-      system->getParameterByName(parameter_name.utf8().get_data(), nullptr, &value),
-      vformat("Cannot get global parameter %s", parameter_name)
+        system->getParameterByName(parameter_name.utf8().get_data(), nullptr, &value),
+        vformat("Cannot get global parameter %s", parameter_name)
     );
     return value;
 }
 
 void FmodServer::set_global_parameter_by_id(uint64_t parameter_id, const float value) {
     ERROR_CHECK_WITH_REASON(
-      system->setParameterByID(ulong_to_fmod_parameter_id(parameter_id), value),
-      vformat("Cannot set global parameter %d to value %f", parameter_id, value)
+        system->setParameterByID(ulong_to_fmod_parameter_id(parameter_id), value),
+        vformat("Cannot set global parameter %d to value %f", parameter_id, value)
     );
 }
 
 void FmodServer::set_global_parameter_by_id_with_label(uint64_t parameter_id, const String& label) {
     ERROR_CHECK_WITH_REASON(
-      system->setParameterByIDWithLabel(ulong_to_fmod_parameter_id(parameter_id), label.utf8().get_data()),
-      vformat("Cannot set global parameter %d to value %s", parameter_id, label)
+        system->setParameterByIDWithLabel(ulong_to_fmod_parameter_id(parameter_id), label.utf8().get_data()),
+        vformat("Cannot set global parameter %d to value %s", parameter_id, label)
     );
 }
 
 float FmodServer::get_global_parameter_by_id(uint64_t parameter_id) {
     float value = -1.f;
     ERROR_CHECK_WITH_REASON(
-      system->getParameterByID(ulong_to_fmod_parameter_id(parameter_id), nullptr, &value),
-      vformat("Cannot get global parameter %d", parameter_id)
+        system->getParameterByID(ulong_to_fmod_parameter_id(parameter_id), nullptr, &value),
+        vformat("Cannot get global parameter %d", parameter_id)
     );
     return value;
 }
@@ -1136,8 +1265,8 @@ float FmodServer::get_global_parameter_by_id(uint64_t parameter_id) {
 float FmodServer::get_global_parameter_user_value_by_name(const String& parameter_name) {
     float user_value = 0.f;
     ERROR_CHECK_WITH_REASON(
-      system->getParameterByName(parameter_name.utf8().get_data(), &user_value),
-      vformat("Cannot get user value of global parameter %s", parameter_name)
+        system->getParameterByName(parameter_name.utf8().get_data(), &user_value),
+        vformat("Cannot get user value of global parameter %s", parameter_name)
     );
     return user_value;
 }
@@ -1145,8 +1274,8 @@ float FmodServer::get_global_parameter_user_value_by_name(const String& paramete
 float FmodServer::get_global_parameter_user_value_by_id(uint64_t parameter_id) {
     float user_value = -1.f;
     ERROR_CHECK_WITH_REASON(
-      system->getParameterByID(ulong_to_fmod_parameter_id(parameter_id), &user_value),
-      vformat("Cannot get user value of global parameter %d", parameter_id)
+        system->getParameterByID(ulong_to_fmod_parameter_id(parameter_id), &user_value),
+        vformat("Cannot get user value of global parameter %d", parameter_id)
     );
     return user_value;
 }
@@ -1156,8 +1285,8 @@ Dictionary FmodServer::get_global_parameter_desc_by_name(const String& parameter
     FMOD_STUDIO_PARAMETER_DESCRIPTION
     pDesc;
     if (ERROR_CHECK_WITH_REASON(
-          system->getParameterDescriptionByName(parameter_name.utf8().get_data(), &pDesc),
-          vformat("Cannot get global parameter %s", parameter_name)
+            system->getParameterDescriptionByName(parameter_name.utf8().get_data(), &pDesc),
+            vformat("Cannot get global parameter %s", parameter_name)
         )) {
         paramDesc["name"] = String(pDesc.name);
         paramDesc["id_first"] = pDesc.id.data1;
@@ -1174,8 +1303,8 @@ Dictionary FmodServer::get_global_parameter_desc_by_id(uint64_t parameter_id) {
     Dictionary paramDesc;
     FMOD_STUDIO_PARAMETER_DESCRIPTION pDesc;
     if (ERROR_CHECK_WITH_REASON(
-          system->getParameterDescriptionByID(ulong_to_fmod_parameter_id(parameter_id), &pDesc),
-          vformat("Cannot get global parameter %d", parameter_id)
+            system->getParameterDescriptionByID(ulong_to_fmod_parameter_id(parameter_id), &pDesc),
+            vformat("Cannot get global parameter %d", parameter_id)
         )) {
         paramDesc["name"] = String(pDesc.name);
         paramDesc["id_first"] = pDesc.id.data1;

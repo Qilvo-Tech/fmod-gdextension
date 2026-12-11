@@ -46,13 +46,21 @@ struct FmodPcmStream::StreamState {
 
 void FmodPcmStream::_bind_methods() {
     ClassDB::bind_method(
-      D_METHOD("initialize", "event_description", "sample_rate", "channels", "capacity_ms", "start_threshold_ms", "decode_buffer_ms"),
-      &FmodPcmStream::initialize,
-      DEFVAL(48000),
-      DEFVAL(1),
-      DEFVAL(500),
-      DEFVAL(150),
-      DEFVAL(100)
+        D_METHOD(
+            "initialize",
+            "event_description",
+            "sample_rate",
+            "channels",
+            "capacity_ms",
+            "start_threshold_ms",
+            "decode_buffer_ms"
+        ),
+        &FmodPcmStream::initialize,
+        DEFVAL(48000),
+        DEFVAL(1),
+        DEFVAL(500),
+        DEFVAL(150),
+        DEFVAL(100)
     );
     ClassDB::bind_method(D_METHOD("start"), &FmodPcmStream::start);
     ClassDB::bind_method(D_METHOD("stop", "allow_fade_out"), &FmodPcmStream::stop, DEFVAL(false));
@@ -70,9 +78,21 @@ void FmodPcmStream::_bind_methods() {
     ClassDB::bind_method(D_METHOD("set_node_attributes", "node"), &FmodPcmStream::set_node_attributes);
 
     ADD_PROPERTY(PropertyInfo(Variant::BOOL, "started", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "is_started");
-    ADD_PROPERTY(PropertyInfo(Variant::BOOL, "buffering", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "is_buffering");
-    ADD_PROPERTY(PropertyInfo(Variant::INT, "queued_frames", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_queued_frames");
-    ADD_PROPERTY(PropertyInfo(Variant::STRING, "last_error", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE), "", "get_last_error");
+    ADD_PROPERTY(
+        PropertyInfo(Variant::BOOL, "buffering", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE),
+        "",
+        "is_buffering"
+    );
+    ADD_PROPERTY(
+        PropertyInfo(Variant::INT, "queued_frames", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE),
+        "",
+        "get_queued_frames"
+    );
+    ADD_PROPERTY(
+        PropertyInfo(Variant::STRING, "last_error", PROPERTY_HINT_NONE, "", PROPERTY_USAGE_NONE),
+        "",
+        "get_last_error"
+    );
 }
 
 bool FmodPcmStream::fail(FMOD_RESULT result, const String& message) {
@@ -81,7 +101,14 @@ bool FmodPcmStream::fail(FMOD_RESULT result, const String& message) {
     return false;
 }
 
-bool FmodPcmStream::initialize(const Ref<FmodEventDescription>& event_description, int sample_rate, int channels, int capacity_ms, int start_threshold_ms, int decode_buffer_ms) {
+bool FmodPcmStream::initialize(
+    const Ref<FmodEventDescription>& event_description,
+    int sample_rate,
+    int channels,
+    int capacity_ms,
+    int start_threshold_ms,
+    int decode_buffer_ms
+) {
     if (state != nullptr || event_instance != nullptr) {
         last_error = "FmodPcmStream is already initialized.";
         GODOT_LOG_ERROR(last_error)
@@ -113,11 +140,13 @@ bool FmodPcmStream::initialize(const Ref<FmodEventDescription>& event_descriptio
 
     auto* new_state = new StreamState;
     const size_t capacity_frames =
-      std::max(static_cast<size_t>(1), static_cast<size_t>(sample_rate) * static_cast<size_t>(capacity_ms) / 1000);
+        std::max(static_cast<size_t>(1), static_cast<size_t>(sample_rate) * static_cast<size_t>(capacity_ms) / 1000);
     new_state->channels = channels;
     new_state->buffer.resize(capacity_frames * static_cast<size_t>(channels));
-    new_state->start_threshold_samples = static_cast<size_t>(sample_rate) * static_cast<size_t>(start_threshold_ms)
-                                       / 1000 * static_cast<size_t>(channels);
+    new_state->start_threshold_samples = static_cast<size_t>(sample_rate)
+                                       * static_cast<size_t>(start_threshold_ms)
+                                       / 1000
+                                       * static_cast<size_t>(channels);
 
     FMOD_CREATESOUNDEXINFO sound_info {};
     sound_info.cbsize = sizeof(FMOD_CREATESOUNDEXINFO);
@@ -128,13 +157,14 @@ bool FmodPcmStream::initialize(const Ref<FmodEventDescription>& event_descriptio
     // OPENUSER requires a finite length. One hour keeps its loop outside a
     // normal voice session without approaching the 32-bit byte limit.
     sound_info.length = static_cast<unsigned int>(
-      static_cast<uint64_t>(sample_rate) * static_cast<uint64_t>(channels) * sizeof(float) * 60 * 60
+        static_cast<uint64_t>(sample_rate) * static_cast<uint64_t>(channels) * sizeof(float) * 60 * 60
     );
     sound_info.pcmreadcallback = pcm_read_callback;
     sound_info.userdata = new_state;
 
     FMOD::Sound* sound = nullptr;
-    FMOD_RESULT result = core_system->createSound(nullptr, FMOD_OPENUSER | FMOD_CREATESTREAM | FMOD_LOOP_NORMAL, &sound_info, &sound);
+    FMOD_RESULT result =
+        core_system->createSound(nullptr, FMOD_OPENUSER | FMOD_CREATESTREAM | FMOD_LOOP_NORMAL, &sound_info, &sound);
     if (result != FMOD_OK) {
         new_state->release();
         return fail(result, "Cannot create the FMOD PCM sound");
@@ -157,7 +187,9 @@ bool FmodPcmStream::initialize(const Ref<FmodEventDescription>& event_descriptio
     }
 
     const FMOD_STUDIO_EVENT_CALLBACK_TYPE callback_mask = static_cast<FMOD_STUDIO_EVENT_CALLBACK_TYPE>(
-      FMOD_STUDIO_EVENT_CALLBACK_CREATE_PROGRAMMER_SOUND | FMOD_STUDIO_EVENT_CALLBACK_DESTROY_PROGRAMMER_SOUND | FMOD_STUDIO_EVENT_CALLBACK_DESTROYED
+        FMOD_STUDIO_EVENT_CALLBACK_CREATE_PROGRAMMER_SOUND
+        | FMOD_STUDIO_EVENT_CALLBACK_DESTROY_PROGRAMMER_SOUND
+        | FMOD_STUDIO_EVENT_CALLBACK_DESTROYED
     );
     result = event_instance->setCallback(event_callback, callback_mask);
     if (result != FMOD_OK) {
@@ -297,7 +329,11 @@ void FmodPcmStream::set_node_attributes(Node* node) const {
     }
 }
 
-FMOD_RESULT F_CALL FmodPcmStream::event_callback(FMOD_STUDIO_EVENT_CALLBACK_TYPE type, FMOD_STUDIO_EVENTINSTANCE* event, void* parameters) {
+FMOD_RESULT F_CALL FmodPcmStream::event_callback(
+    FMOD_STUDIO_EVENT_CALLBACK_TYPE type,
+    FMOD_STUDIO_EVENTINSTANCE* event,
+    void* parameters
+) {
     auto* instance = reinterpret_cast<FMOD::Studio::EventInstance*>(event);
     void* user_data = nullptr;
     if (instance->getUserData(&user_data) != FMOD_OK || user_data == nullptr) { return FMOD_ERR_INVALID_PARAM; }

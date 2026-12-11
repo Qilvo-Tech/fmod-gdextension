@@ -11,7 +11,7 @@ on:
 
 jobs:
   build-windows:
-    runs-on: ${{ matrix.runner }}
+    runs-on: ${{ fromJSON('{"x86_64":"windows-2022","arm64":"windows-11-arm"}')[matrix.arch] }}
     name: ${{ matrix.target }} ${{ matrix.arch }}
     permissions:
       contents: read
@@ -23,11 +23,6 @@ jobs:
       matrix:
         target: [editor, template_debug, template_release]
         arch: ${{ fromJSON(inputs.architectures) }}
-        include:
-          - arch: x86_64
-            runner: windows-2022
-          - arch: arm64
-            runner: windows-11-arm
     defaults:
       run:
         shell: bash
