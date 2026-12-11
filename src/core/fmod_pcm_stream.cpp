@@ -215,8 +215,8 @@ bool FmodPcmStream::start() {
     if (started) { return true; }
     const FMOD_RESULT result = event_instance->start();
     if (result != FMOD_OK) { return fail(result, "Cannot start the FMOD PCM event"); }
-    // Release marks a playing event for cleanup when it stops. Mark it now so
-    // an immediate stop does not stall Studio's programmer-sound release queue.
+    // Follow Studio's recommended lifetime order: release marks a playing
+    // event for cleanup as soon as it stops.
     event_instance->release();
     started = true;
     return true;

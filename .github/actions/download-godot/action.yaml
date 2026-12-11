@@ -81,8 +81,13 @@ runs:
             output="godot.windows.editor.x86_64.exe"
             ;;
           macos)
-            archive="Godot_v${{ inputs.version }}_macos.universal.zip"
-            output="godot.macos.editor.universal"
+            # Godot 4.8 publishes separate editor archives; earlier releases use one universal archive.
+            if [[ "${{ inputs.version }}" =~ ^4\.[0-7][.-] ]]; then
+              archive="Godot_v${{ inputs.version }}_macos.universal.zip"
+            else
+              archive="Godot_v${{ inputs.version }}_macos.$(uname -m).zip"
+            fi
+            output="godot.macos.editor.$(uname -m)"
             ;;
           *)
             echo "Unsupported platform: ${{ inputs.platform }}" >&2

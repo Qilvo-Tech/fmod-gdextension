@@ -639,23 +639,23 @@ func step_edit_a_bank_loaders_banks() -> void:
 	await select(bank_loader())
 	var property := bank_property()
 	expect(property != null, "the Inspector shows the bank loader's bank list")
-	var line_edit: LineEdit = unique(property, "ManualAddLineEdit")
+	# Changing bank_paths rebuilds the Inspector in Godot 4.8: reacquire its controls after each edit.
 	for bank in BANKS:
-		line_edit.text = bank
-		press(unique(property, "ManualAddButton"))
+		unique(bank_property(), "ManualAddLineEdit").text = bank
+		press(unique(bank_property(), "ManualAddButton"))
 		await pause(2)
 	expect(bank_loader().bank_paths == BANKS, "typed banks are added in order")
-	line_edit.text = "res://not_a_bank.txt"
-	press(unique(property, "ManualAddButton"))
+	unique(bank_property(), "ManualAddLineEdit").text = "res://not_a_bank.txt"
+	press(unique(bank_property(), "ManualAddButton"))
 	await pause(2)
 	expect(bank_loader().bank_paths == BANKS, "a path that is not a bank is rejected")
-	line_edit.text = BANKS[0]
-	press(unique(property, "ManualAddButton"))
+	unique(bank_property(), "ManualAddLineEdit").text = BANKS[0]
+	press(unique(bank_property(), "ManualAddButton"))
 	await pause(2)
 	expect(bank_loader().bank_paths == BANKS, "a bank already listed is not added twice")
 	var missing_before: int = watcher.missing_banks
-	line_edit.text = "res://assets/Banks/Missing.bank"
-	press(unique(property, "ManualAddButton"))
+	unique(bank_property(), "ManualAddLineEdit").text = "res://assets/Banks/Missing.bank"
+	press(unique(bank_property(), "ManualAddButton"))
 	await pause(2)
 	expect(watcher.missing_banks == missing_before + 1, "a bank path matching no file is warned about")
 	unique(bank_property(), "BankList").select(BANKS.size())
