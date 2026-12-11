@@ -732,6 +732,7 @@ Ref<FmodBank> FmodServer::load_bank(const String& pathToBank, BitField<FmodBank:
 }
 
 void FmodServer::unload_bank(const String& pathToBank) {
+    if (!isInitialized || cache == nullptr) { return; }
 #ifdef DEBUG_ENABLED
     if (!FileAccess::file_exists(pathToBank)) {
         GODOT_LOG_ERROR(vformat("Cannot unload bank at %s", pathToBank))
@@ -740,6 +741,15 @@ void FmodServer::unload_bank(const String& pathToBank) {
 #endif
 
     cache->remove_bank(pathToBank);
+}
+
+void FmodServer::release_bank(FmodBank* p_bank) {
+    if (!isInitialized || cache == nullptr) { return; }
+    const String& path = p_bank->get_godot_res_path();
+    FmodBank** current = cache->banks.getptr(path);
+    // An old wrapper must not unload a replacement bank loaded after restart.
+    // Read the raw cache entry: constructing a Ref here would resurrect a destructor's owner.
+    if (current && *current == p_bank) { cache->remove_bank(path); }
 }
 
 bool FmodServer::banks_still_loading() {

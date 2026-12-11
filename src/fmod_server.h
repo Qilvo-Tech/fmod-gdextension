@@ -238,6 +238,8 @@ namespace godot {
         // BANKS
         Ref<FmodBank> load_bank(const String& pathToBank, BitField<FmodBank::StudioLoadBankFlags> flags);
         void unload_bank(const String& pathToBank);
+        // Internal wrapper lifetime callback; intentionally not bound to GDScript.
+        void release_bank(FmodBank* p_bank);
         bool banks_still_loading();
 
         // PLUGINS

@@ -186,5 +186,7 @@ const String& FmodBank::get_godot_res_path() const {
 }
 
 FmodBank::~FmodBank() {
-    FmodServer::get_singleton()->unload_bank(_godot_res_path);
+    // Script/static references can outlive FMOD shutdown and even a subsequent init.
+    FmodServer* server = FmodServer::get_singleton();
+    if (server) { server->release_bank(this); }
 }
