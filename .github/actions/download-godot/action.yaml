@@ -57,8 +57,14 @@ runs:
           esac
 
           curl --fail --location "$base/Godot_v${{ inputs.version }}_export_templates.tpz" --output templates.tpz
-          # shellcheck disable=SC2086 # $template lists the files to extract.
-          unzip -q templates.tpz $(printf 'templates/%s ' $template)
+          if [ "${{ inputs.platform }}" = windows ]; then
+            # Current Windows runners no longer include unzip in Git Bash.
+            # shellcheck disable=SC2086 # $template lists the files to extract.
+            python -c 'import sys, zipfile; archive = zipfile.ZipFile(sys.argv[1]); [archive.extract("templates/" + name) for name in sys.argv[2:]]' templates.tpz $template
+          else
+            # shellcheck disable=SC2086 # $template lists the files to extract.
+            unzip -q templates.tpz $(printf 'templates/%s ' $template)
+          fi
           mkdir -p "$template_directory"
           mv templates/* "$template_directory"
           exit 0
@@ -84,7 +90,11 @@ runs:
             ;;
         esac
         curl --fail --location "$base/$archive" --output godot.zip
-        unzip -q godot.zip -d godot-download
+        if [ "${{ inputs.platform }}" = windows ]; then
+          python -m zipfile -e godot.zip godot-download
+        else
+          unzip -q godot.zip -d godot-download
+        fi
         if [ "${{ inputs.platform }}" = macos ]; then
           mv godot-download/Godot.app "${{ inputs.destination }}/Godot.app"
           ln -s Godot.app/Contents/MacOS/Godot "${{ inputs.destination }}/$output"
