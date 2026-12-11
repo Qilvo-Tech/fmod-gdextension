@@ -215,6 +215,9 @@ bool FmodPcmStream::start() {
     if (started) { return true; }
     const FMOD_RESULT result = event_instance->start();
     if (result != FMOD_OK) { return fail(result, "Cannot start the FMOD PCM event"); }
+    // Release marks a playing event for cleanup when it stops. Mark it now so
+    // an immediate stop does not stall Studio's programmer-sound release queue.
+    event_instance->release();
     started = true;
     return true;
 }
@@ -222,8 +225,12 @@ bool FmodPcmStream::start() {
 void FmodPcmStream::stop(bool allow_fade_out) {
     if (event_instance == nullptr) { return; }
     if (state != nullptr) { state->closing.store(true, std::memory_order_release); }
-    event_instance->stop(allow_fade_out ? FMOD_STUDIO_STOP_ALLOWFADEOUT : FMOD_STUDIO_STOP_IMMEDIATE);
-    event_instance->release();
+    if (started) {
+        event_instance->stop(allow_fade_out ? FMOD_STUDIO_STOP_ALLOWFADEOUT : FMOD_STUDIO_STOP_IMMEDIATE);
+    } else {
+        // An initialized stream can be discarded without ever being started.
+        event_instance->release();
+    }
     event_instance = nullptr;
     started = false;
 }
