@@ -40,8 +40,9 @@ def download(user: str, password: str, platform: str, version: str, archive: Pat
 
     link = session.get(
         "https://www.fmod.com/api-get-download-link",
-        params={"path": f"files/fmodstudio/api/{folder}/", "filename": f"fmodstudioapi{version}{link_suffix}", "user": user},
-        headers={"Authorization": f"Bearer {token}"},
+        params={"path": f"files/fmodstudio/api/{folder}/", "filename": f"fmodstudioapi{version}{link_suffix}"},
+        # Match the download page's session-token scheme; Bearer is rejected with HTTP 401.
+        headers={"Authorization": f"FMOD {token}"},
     )
     link.raise_for_status()
 
