@@ -1,0 +1,121 @@
+name: Mehilo desktop builds
+on:
+  push:
+    branches: [codex/fmod-upstream-audit-20261211]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+
+jobs:
+  sdk:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/fmod-sdk-cache
+        id: sdk
+        with:
+          mode: lookup
+          fmod-version: '20400'
+      - uses: actions/setup-python@v6
+        if: steps.sdk.outputs.cache-hit != 'true'
+        with:
+          python-version: '3.12'
+      - name: Bootstrap desktop SDK cache for this branch
+        if: steps.sdk.outputs.cache-hit != 'true'
+        env:
+          FMOD_USER: ${{ secrets.FMODUSER }}
+          FMOD_PASSWORD: ${{ secrets.FMODPASS }}
+        run: |
+          python -m pip install requests
+          for platform in windows linux macos; do
+            python get_fmod.py "$FMOD_USER" "$FMOD_PASSWORD" "$platform" 20400
+          done
+      - uses: ./.github/actions/fmod-sdk-cache
+        if: steps.sdk.outputs.cache-hit != 'true'
+        with:
+          mode: save
+          fmod-version: '20400'
+  build-linux:
+    needs: sdk
+    uses: ./.github/workflows/build_linux.yml
+    with:
+      fmod-version: '20400'
+      architectures: '["x86_64"]'
+  build-windows:
+    needs: sdk
+    uses: ./.github/workflows/build_windows.yml
+    with:
+      fmod-version: '20400'
+      architectures: '["x86_64"]'
+  build-macos:
+    needs: sdk
+    uses: ./.github/workflows/build_macos.yml
+    with:
+      fmod-version: '20400'
+  assemble-linux:
+    needs: build-linux
+    uses: ./.github/workflows/assemble_libraries.yml
+    with:
+      platform: linux
+  assemble-windows:
+    needs: build-windows
+    uses: ./.github/workflows/assemble_libraries.yml
+    with:
+      platform: windows
+  assemble-macos:
+    needs: build-macos
+    uses: ./.github/workflows/assemble_libraries.yml
+    with:
+      platform: macos
+  package-check:
+    needs: [assemble-linux, assemble-windows, assemble-macos]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/download-artifact@v7
+        with:
+          name: fmod-gdextension-linux
+          path: demo/addons/fmod/libs/linux
+      - uses: actions/download-artifact@v7
+        with:
+          name: fmod-gdextension-windows
+          path: demo/addons/fmod/libs/windows
+      - uses: actions/download-artifact@v7
+        with:
+          name: fmod-gdextension-macos
+          path: demo/addons/fmod/libs/macos
+      - run: |
+          for platform in linux windows macos; do
+            python3 tools/check_desktop_package.py --platform "$platform"
+          done
+          for library in demo/addons/fmod/libs/linux/x86_64/libGodotFmod*.so; do
+            ldd "$library" | tee /tmp/fmod-ldd.txt
+            ! grep -q 'not found' /tmp/fmod-ldd.txt
+          done
+  test-linux:
+    needs: assemble-linux
+    uses: ./.github/workflows/test_desktop.yml
+    with:
+      platform: linux
+      godot-version: 4.8-stable
+  test-windows:
+    needs: assemble-windows
+    uses: ./.github/workflows/test_desktop.yml
+    with:
+      platform: windows
+      godot-version: 4.8-stable
+  test-macos:
+    needs: assemble-macos
+    uses: ./.github/workflows/test_desktop.yml
+    with:
+      platform: macos
+      godot-version: 4.8-stable
+  editor-monkey:
+    needs: assemble-linux
+    uses: ./.github/workflows/test_editor_monkey.yml
+    with:
+      godot-version: 4.8-stable

@@ -5,6 +5,9 @@ on:
       fmod-version:
         type: string
         required: true
+      architectures:
+        type: string
+        default: '["x86_64", "arm64"]'
 
 jobs:
   build-linux:
@@ -19,7 +22,7 @@ jobs:
       fail-fast: false
       matrix:
         target: [editor, template_debug, template_release]
-        arch: [x86_64, arm64]
+        arch: ${{ fromJSON(inputs.architectures) }}
         include:
           - arch: x86_64
             runner: ubuntu-22.04

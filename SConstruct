@@ -171,7 +171,7 @@ else:
     library = env.SharedLibrary(target=target, source=sources)
 
 
-def copy_fmod_libraries(self, arg, env, executor = None):
+def copy_fmod_libraries(target, source, env):
     fmod_core_lib_dir = ""
     fmod_studio_lib_dir = ""
 
@@ -199,11 +199,14 @@ def copy_fmod_libraries(self, arg, env, executor = None):
 
     source_files = [env.Glob(os.path.join(source_dir, '*.*')) for source_dir in [fmod_core_lib_dir, fmod_studio_lib_dir]]
     [[shutil.copy(str(file), addon_fmod_libs_output) for file in files] for files in source_files]
+    return 0
 
 
 # FMOD is linked into the web library itself.
 if env["platform"] != "web":
-    copy_fmod_libraries_action = Action('', copy_fmod_libraries)
+    # The first argument is the executable action; the second is only display text.
+    # An empty command silently omitted FMOD's runtime libraries from CI artifacts.
+    copy_fmod_libraries_action = Action(copy_fmod_libraries, 'Copying FMOD runtime libraries')
     AddPostAction(library, copy_fmod_libraries_action)
 
 Default(library)
